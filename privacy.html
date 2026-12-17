@@ -131,7 +131,7 @@
         </ul>
         <p>We use your email to tell you when Us launches and, if you bought a Founder Pass, to link your free first year to your account when you sign up with the same email. We won't use it for anything else, and we won't share it with anyone except the providers listed below.</p>
         <h3>Paying for a Founder Pass</h3>
-        <p>Founder Pass payments are handled by Stripe. You enter your card details on Stripe's own checkout page and they never reach us. Stripe tells us that your payment went through, the amount, and a payment reference, and we store that next to your waitlist email. Stripe processes your payment details under its own privacy policy.</p>
+        <p>Founder Pass payments are handled by Polar (polar.sh), which acts as the seller of record and takes care of sales tax. You enter your card details on Polar's own checkout page and they never reach us. Polar tells us that your payment went through, the amount, and an order reference, and we store that next to your waitlist email. Polar and its payment processor Stripe handle your payment details under their own privacy policies.</p>
         <h3>Leaving the waitlist</h3>
         <p>To be removed from the waitlist, or to ask for a refund before launch, email us at the address in the Contact section. We'll delete your waitlist entry. If you paid, we keep a record of the payment and any refund for as long as tax and accounting laws require.</p>
       </section>
@@ -151,7 +151,7 @@
           <thead><tr><th>Provider</th><th>What they do for us</th></tr></thead>
           <tbody>
             <tr><td>Supabase</td><td>Hosts our database, user accounts and file storage (photos, voice notes), and delivers chat in real time.</td></tr>
-            <tr><td>Stripe</td><td>Processes Founder Pass payments on this website. It receives your email and card details directly when you check out.</td></tr>
+            <tr><td>Polar (with Stripe)</td><td>Sells the Founder Pass on our behalf as merchant of record and processes the payment. It receives your email, billing country and card details directly when you check out.</td></tr>
             <tr><td>Google Firebase Cloud Messaging</td><td>Delivers push notifications to your device. It receives your device token and the notification content.</td></tr>
             <tr><td>Apple and Google</td><td>Distribute the app through the App Store and Google Play under their own privacy policies.</td></tr>
           </tbody>
@@ -251,6 +251,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

@@ -402,12 +402,14 @@
 
   /* ---------- waitlist + $5 founder pass ---------- */
   // Emails go to Supabase via join_waitlist() (supabase/migration_2026_12_17_waitlist.sql).
-  // stripeLink: paste your Stripe Payment Link (https://buy.stripe.com/...). While it is
-  // empty the founder offer is skipped and people simply join the waitlist.
+  // checkoutLink: the Polar checkout link for the $5 Founder Pass
+  // (https://buy.polar.sh/polar_cl_...). While it is empty the founder offer is
+  // skipped and people simply join the waitlist. Payments are confirmed by the
+  // polar-founder-webhook edge function.
   const WAITLIST = {
     supabaseUrl: 'https://dxubcvintttpymiilvis.supabase.co',
     publishableKey: 'sb_publishable_i5sEcQz011f4_5GVz0Q45g_hGCfhOAZ',
-    stripeLink: '',
+    checkoutLink: 'https://buy.polar.sh/polar_cl_gXEOid9w6l1xe5jSw3C3kxP4csBZTZHRUYdyC28Tg69',
   };
 
   // Remember where the visitor came from (e.g. Pinterest) for the whole visit.
@@ -446,9 +448,12 @@
         if (!res.ok) throw new Error(await res.text());
         const id = await res.json();
         if (window.pintrk) { try { window.pintrk('track', 'lead', { lead_type: 'waitlist' }); } catch (e3) {} }
-        if (WAITLIST.stripeLink) {
+        if (WAITLIST.checkoutLink) {
           $('#founderEmail').textContent = `, ${email}`;
-          $('#founderBuy').href = `${WAITLIST.stripeLink}?prefilled_email=${encodeURIComponent(email)}&client_reference_id=${encodeURIComponent(id)}`;
+          const q = new URLSearchParams({ customer_email: email, reference_id: id });
+          if (src) q.set('utm_source', src);
+          if (cmp) q.set('utm_campaign', cmp);
+          $('#founderBuy').href = `${WAITLIST.checkoutLink}?${q}`;
           show(founder);
         } else {
           show(done);
