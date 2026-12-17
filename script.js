@@ -409,7 +409,9 @@
   const WAITLIST = {
     supabaseUrl: 'https://dxubcvintttpymiilvis.supabase.co',
     publishableKey: 'sb_publishable_i5sEcQz011f4_5GVz0Q45g_hGCfhOAZ',
-    checkoutLink: 'https://buy.polar.sh/polar_cl_gXEOid9w6l1xe5jSw3C3kxP4csBZTZHRUYdyC28Tg69',
+    // Hidden until Polar is out of test mode. To turn the $5 offer back on, use:
+    // checkoutLink: 'https://buy.polar.sh/polar_cl_gXEOid9w6l1xe5jSw3C3kxP4csBZTZHRUYdyC28Tg69',
+    checkoutLink: '',
   };
 
   // Remember where the visitor came from (e.g. Pinterest) for the whole visit.
